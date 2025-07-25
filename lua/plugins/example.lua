@@ -19,6 +19,11 @@ return {
       colorscheme = "gruvbox",
     },
   },
+  
+  -- {
+  --   "stevearc/conform.nvim",
+  --   enabled = true,
+  -- },
 
   -- change trouble config
   {
@@ -27,8 +32,8 @@ return {
     opts = { use_diagnostic_signs = true },
   },
 
-  -- disable trouble
-  { "folke/trouble.nvim", enabled = false },
+  -- disable/enable trouble
+  { "folke/trouble.nvim", enabled = true },
 
   -- override nvim-cmp and add cmp-emoji
   {
@@ -128,6 +133,8 @@ return {
         "markdown",
         "markdown_inline",
         "python",
+        "cpp",
+        "c",
         "query",
         "regex",
         "tsx",
