@@ -10,6 +10,11 @@ return {
     opts = {
       servers = {
         clangd = {
+
+          -- Menjalankan clangd dengan fitur indexing otomatis di background, supaya navigasi 
+          -- (go to definition, find references) jadi lebih cepat dan akurat di seluruh project.
+          -- cmd = { "clangd", "--background-index" },
+
           filetypes = { "c", "cpp", "objc", "objcpp" },
           -- kamu bisa tambahkan opsi lain di sini
         },
