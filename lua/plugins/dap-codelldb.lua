@@ -46,6 +46,30 @@ return {
       vim.keymap.set("n", "<leader>dx", function() dap.terminate() end, { desc = "Stop Debug Session" })
       vim.keymap.set("n", "<leader>du", function() dapui.toggle() end, { desc = "Toggle DAP UI" })
 
+
+    -- === Keymap untuk debug file yang sedang aktif ===
+      vim.keymap.set("n", "<leader>dm", function()
+        print("🔨 Compiling with make...")
+        local output = vim.fn.system("make")
+        if vim.v.shell_error ~= 0 then
+          print("❌ Compile error:\n" .. output)
+        else
+          print("✅ Compile success")
+        end
+      end, { desc = "Compile (make)" })
+
+      -- === keymap untuk clean program sebelum lagi === 
+      vim.keymap.set("n", "<leader>ds", function()
+        print("🧹 Clear all build files...")
+        local output = vim.fn.system("make clean")
+        if vim.v.shell_error ~= 0 then
+          print("❌ Cleaning error:\n" .. output)
+        else
+          print("✅ Cleaning succes")
+        end
+      end, { desc = "Clean (make clean)" })
+
+
       -- === Setup DAP Adapter codelldb ===
       local mason_path = vim.fn.stdpath("data")
       local codelldb_path = mason_path .. "/mason/packages/codelldb/extension/adapter/codelldb"
