@@ -48,15 +48,53 @@ return {
                 ['<C-Space>'] = cmp.mapping.complete(),
                 ['<C-e>'] = cmp.mapping.abort(),
 
-                -- ['<CR>'] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
-                ['<CR>'] = cmp.mapping(function(fallback)
-                      if cmp.visible() and cmp.get_active_entry() then
-                          cmp.confirm({ select = true })
-                      else
-                          fallback()
-                      end
-                  end, { "i", "s" }),
-                    }),
+        ["<Tab>"] = cmp.mapping(function(fallback)
+          if cmp.visible() then
+            -- Jika jendela completion terlihat, coba pilih item berikutnya.
+            -- Jika tidak ada lagi item untuk dipilih (misal sudah di akhir daftar),
+            -- atau jika sudah ada item yang dipilih dan kita ingin mengkonfirmasinya,
+            -- maka kita bisa mengatur perilaku spesifik di sini.
+            -- Untuk navigasi sederhana, cmp.select_next_item() sudah cukup.
+            cmp.select_next_item()
+          elseif luasnip.expand_or_jumpable() then
+            -- Jika tidak ada jendela completion tapi ada snippet yang bisa diexpand/dijump, lakukan itu
+            luasnip.expand_or_jump()
+          else
+            -- Jika tidak ada kondisi di atas, gunakan tab biasa (misal indentasi)
+            fallback()
+          end
+        end, { "i", "s" }),   
+
+
+
+
+
+      --   -- **PERUBAHAN PENTING DI SINI**
+      --   -- Jika cmp.visible() (jendela completion terlihat), selalu konfirmasi dan pilih saran teratas.
+      --   -- Jika tidak terlihat, biarkan Enter berfungsi normal.
+      --   ["<CR>"] = cmp.mapping(function(fallback)
+      --     if cmp.visible() then
+      --       cmp.confirm({ select = true }) -- Ini akan memilih saran pertama secara implisit jika belum ada yang aktif, lalu mengkonfirmasi.
+      --     else
+      --       fallback()
+      --     end
+      --   end, { "i", "s" }),
+      -- }),
+
+
+                -- Perubahan pada <CR> agar hanya mengkonfirmasi jika ada saran yang terlihat.
+                -- Jika tidak terlihat, biarkan Enter berfungsi normal (misal: new line).
+                ["<CR>"] = cmp.mapping(function(fallback)
+                    if cmp.visible() then
+                        -- Jika ada jendela completion, konfirmasi saran yang dipilih (jika ada)
+                        -- atau saran pertama jika belum ada yang dipilih.
+                        cmp.confirm({ select = true }) 
+                    else
+                        fallback()
+                    end
+                end, { "i", "s" }),
+            }),
+
 
             sources = cmp.config.sources({
                 { name = 'luasnip' }, -- For luasnip users.

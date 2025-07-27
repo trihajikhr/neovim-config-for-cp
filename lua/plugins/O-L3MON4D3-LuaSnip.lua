@@ -2,7 +2,7 @@ return {
   "L3MON4D3/LuaSnip",
   config = function()
     require("luasnip").config.set_config({
-      enable_autosnippets = true,
+      enable_autosnippets = false,
       store_selection_keys = "<Tab>",
     })
 
