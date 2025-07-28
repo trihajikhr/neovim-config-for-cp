@@ -1,11 +1,10 @@
--- `trouble.nvim` adalah plugin Neovim untuk menampilkan diagnostics, symbol, quickfix, 
--- dan location list dalam tampilan yang rapi dan interaktif. Plugin ini memudahkan navigasi error 
+-- `trouble.nvim` adalah plugin Neovim untuk menampilkan diagnostics, symbol, quickfix,
+-- dan location list dalam tampilan yang rapi dan interaktif. Plugin ini memudahkan navigasi error
 -- dan referensi kode dari LSP secara visual.
-
 
 return {
   "folke/trouble.nvim",
-  opts = {use_diagnostic_signs = true}, -- for default options, refer to the configuration section for custom setup.
+  opts = { use_diagnostic_signs = true }, -- for default options, refer to the configuration section for custom setup.
   cmd = "Trouble",
   keys = {
     {
@@ -39,5 +38,6 @@ return {
       desc = "Quickfix List (Trouble)",
     },
   },
-  enabled = true
+  enabled = true,
 }
+

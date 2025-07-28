@@ -1,3 +1,15 @@
 -- Options are automatically loaded before lazy.nvim startup
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
+
+-- konfigurasi atur jarak tab
+local opt = vim.opt
+
+vim.opt.tabstop = 4 -- jumlah spasi untuk tab
+vim.opt.shiftwidth = 4 -- jumlah spasi untuk indentasi auto (<< dan >>)
+vim.opt.expandtab = true -- gunakan spasi, bukan karakter tab
+vim.opt.smartindent = true -- auto indentasi berdasarkan konteks
+
+-- 2 konfigurasi untuk membuat auto complete box (nvim-cmp) transparan
+vim.opt.pumblend = 0
+vim.opt.winblend = 0

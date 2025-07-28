@@ -4,7 +4,7 @@
 return {
   -- Definisikan ini sebagai plugin dummy
   "my-personal-config/welcome-message", -- Ganti dengan nama unik sesuai keinginan Anda
-                                        -- (Ini tidak perlu ada di GitHub, hanya penamaan untuk LazyVim)
+  -- (Ini tidak perlu ada di GitHub, hanya penamaan untuk LazyVim)
   lazy = false, -- Pastikan ini dimuat saat startup
   -- Pastikan ini dimuat SETELAH nvim-notify
   after = "rcarriga/nvim-notify",
@@ -16,3 +16,4 @@ return {
     end, 200)
   end,
 }
+

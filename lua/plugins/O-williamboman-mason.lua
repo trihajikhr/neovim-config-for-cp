@@ -2,11 +2,10 @@
 -- Repository asli, untuk bantu setting configurasi:
 
 -- /-------------------------------------------
-  -- https://github.com/mason-org/mason.nvim
+-- https://github.com/mason-org/mason.nvim
 -- \-------------------------------------------
 
-
-return{ 
+return {
   {
     "williamboman/mason.nvim",
     opts = function(_, opts)
@@ -23,18 +22,17 @@ return{
         "cpplint",
       })
     end,
-  }, 
+  },
   {
-      "mason-org/mason.nvim",
-      opts = {
-          ui = {
-              icons = {
-                  package_installed = "✓",
-                  package_pending = "➜",
-                  package_uninstalled = "✗"
-              }
-          }
-      }
-  }
+    "mason-org/mason.nvim",
+    opts = {
+      ui = {
+        icons = {
+          package_installed = "✓",
+          package_pending = "➜",
+          package_uninstalled = "✗",
+        },
+      },
+    },
+  },
 }
-

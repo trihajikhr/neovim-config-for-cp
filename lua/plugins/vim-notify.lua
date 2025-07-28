@@ -9,9 +9,13 @@ return {
 
     vim.notify.setup({
       stages = "fade_in_slide_out", -- Animasi: muncul memudar, lalu geser keluar
-      timeout = 100,               -- Notifikasi hilang setelah 3 detik (3000 ms)
-      max_height = function() return math.floor(vim.opt.lines:get() * 0.75) end, -- Maksimal 75% tinggi layar
-      max_width = function() return math.floor(vim.opt.columns:get() * 0.75) end, -- Maksimal 75% lebar layar
+      timeout = 100, -- Notifikasi hilang setelah 3 detik (3000 ms)
+      max_height = function()
+        return math.floor(vim.opt.lines:get() * 0.75)
+      end, -- Maksimal 75% tinggi layar
+      max_width = function()
+        return math.floor(vim.opt.columns:get() * 0.75)
+      end, -- Maksimal 75% lebar layar
 
       -- Posisi notifikasi (kanan bawah adalah yang paling umum dan rapi)
       top_l = false,
@@ -28,8 +32,8 @@ return {
       -- Kustomisasi ikon (membutuhkan Nerd Fonts!)
       icons = {
         ERROR = " ", -- Ikon error (misalnya lingkaran X)
-        WARN = " ",  -- Ikon peringatan (segitiga seru)
-        INFO = " ",  -- Ikon info (lingkaran i)
+        WARN = " ", -- Ikon peringatan (segitiga seru)
+        INFO = " ", -- Ikon info (lingkaran i)
         DEBUG = " ", -- Ikon debug (serangga)
         TRACE = "󰟒 ", -- Ikon trace
       },
@@ -52,3 +56,4 @@ return {
     })
   end,
 }
+

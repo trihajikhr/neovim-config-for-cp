@@ -1,6 +1,7 @@
 return {
-    {
-		"rafamadriz/friendly-snippets",
-		lazy = false,
-	},
+  {
+    "rafamadriz/friendly-snippets",
+    lazy = false,
+  },
 }
+

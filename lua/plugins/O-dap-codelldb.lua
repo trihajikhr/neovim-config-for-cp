@@ -1,14 +1,14 @@
 -- daftar repo yang dibutuhkan:
 
 -- /--------------------------------------------
-    -- repo nvim-dap
-    -- https://github.com/mfussenegger/nvim-dap
+-- repo nvim-dap
+-- https://github.com/mfussenegger/nvim-dap
 
-    -- repo UI debuggernya
-    -- https://github.com/rcarriga/nvim-dap-ui
+-- repo UI debuggernya
+-- https://github.com/rcarriga/nvim-dap-ui
 
-    -- repo bantuan untuk nvim-dap-ui
-    -- https://github.com/nvim-neotest/nvim-nio
+-- repo bantuan untuk nvim-dap-ui
+-- https://github.com/nvim-neotest/nvim-nio
 -- \--------------------------------------------
 
 return {
@@ -26,28 +26,53 @@ return {
       dapui.setup()
 
       -- Auto open/close dapui
-      dap.listeners.before.attach.dapui_config = function() dapui.open() end
-      dap.listeners.before.launch.dapui_config = function() dapui.open() end
-      dap.listeners.before.event_terminated.dapui_config = function() dapui.close() end
-      dap.listeners.before.event_exited.dapui_config = function() dapui.close() end
+      dap.listeners.before.attach.dapui_config = function()
+        dapui.open()
+      end
+      dap.listeners.before.launch.dapui_config = function()
+        dapui.open()
+      end
+      dap.listeners.before.event_terminated.dapui_config = function()
+        dapui.close()
+      end
+      dap.listeners.before.event_exited.dapui_config = function()
+        dapui.close()
+      end
 
       -- DAP keymaps
-      vim.keymap.set("n", "<leader>dc", function() dap.continue() end, { desc = "Start/Continue Debugging" })
-      vim.keymap.set("n", "<leader>db", function() dap.toggle_breakpoint() end, { desc = "Toggle Breakpoint" })
+      vim.keymap.set("n", "<leader>dc", function()
+        dap.continue()
+      end, { desc = "Start/Continue Debugging" })
+      vim.keymap.set("n", "<leader>db", function()
+        dap.toggle_breakpoint()
+      end, { desc = "Toggle Breakpoint" })
       vim.keymap.set("n", "<leader>dB", function()
         vim.ui.input({ prompt = "Breakpoint condition: " }, function(cond)
-          if cond then dap.set_breakpoint(cond) end
+          if cond then
+            dap.set_breakpoint(cond)
+          end
         end)
       end, { desc = "Set Conditional Breakpoint" })
-      vim.keymap.set("n", "<leader>di", function() dap.step_into() end, { desc = "Step Into" })
-      vim.keymap.set("n", "<leader>do", function() dap.step_over() end, { desc = "Step Over" })
-      vim.keymap.set("n", "<leader>dO", function() dap.step_out() end, { desc = "Step Out" })
-      vim.keymap.set("n", "<leader>dr", function() dap.restart() end, { desc = "Restart Debug Session" })
-      vim.keymap.set("n", "<leader>dx", function() dap.terminate() end, { desc = "Stop Debug Session" })
-      vim.keymap.set("n", "<leader>du", function() dapui.toggle() end, { desc = "Toggle DAP UI" })
+      vim.keymap.set("n", "<leader>di", function()
+        dap.step_into()
+      end, { desc = "Step Into" })
+      vim.keymap.set("n", "<leader>do", function()
+        dap.step_over()
+      end, { desc = "Step Over" })
+      vim.keymap.set("n", "<leader>dO", function()
+        dap.step_out()
+      end, { desc = "Step Out" })
+      vim.keymap.set("n", "<leader>dr", function()
+        dap.restart()
+      end, { desc = "Restart Debug Session" })
+      vim.keymap.set("n", "<leader>dx", function()
+        dap.terminate()
+      end, { desc = "Stop Debug Session" })
+      vim.keymap.set("n", "<leader>du", function()
+        dapui.toggle()
+      end, { desc = "Toggle DAP UI" })
 
-
-    -- === Keymap untuk debug file yang sedang aktif ===
+      -- === Keymap untuk debug file yang sedang aktif ===
       vim.keymap.set("n", "<leader>dm", function()
         print("🔨 Compiling with make...")
         local output = vim.fn.system("make")
@@ -58,7 +83,7 @@ return {
         end
       end, { desc = "Compile (make)" })
 
-      -- === keymap untuk clean program sebelum lagi === 
+      -- === keymap untuk clean program sebelum lagi ===
       vim.keymap.set("n", "<leader>ds", function()
         print("🧹 Clear all build files...")
         local output = vim.fn.system("make clean")
@@ -68,7 +93,6 @@ return {
           print("✅ Cleaning succes")
         end
       end, { desc = "Clean (make clean)" })
-
 
       -- === Setup DAP Adapter codelldb ===
       local mason_path = vim.fn.stdpath("data")
@@ -107,5 +131,5 @@ return {
       dap.configurations.c = c_config
       dap.configurations.cpp = c_config
     end,
-  }
+  },
 }

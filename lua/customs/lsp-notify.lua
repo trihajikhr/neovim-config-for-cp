@@ -2,7 +2,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "cpp",
   callback = function()
     vim.defer_fn(function()
-    local clients = vim.lsp.get_clients()
+      local clients = vim.lsp.get_clients()
 
       local msg = "LSP aktif untuk C++:\n"
       local count = 0
@@ -18,5 +18,6 @@ vim.api.nvim_create_autocmd("FileType", {
 
       vim.notify(msg, vim.log.levels.INFO, { title = "LSP C++" })
     end, 200)
-  end
+  end,
 })
+

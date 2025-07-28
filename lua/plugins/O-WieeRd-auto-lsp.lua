@@ -1,7 +1,6 @@
 -- /------------------------
-  -- https://github.com/WieeRd/auto-lsp.nvim
+-- https://github.com/WieeRd/auto-lsp.nvim
 --\ ------------------------
-
 
 return {
   {
@@ -20,3 +19,4 @@ return {
     end,
   },
 }
+

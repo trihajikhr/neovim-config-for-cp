@@ -1,7 +1,7 @@
 -- lua/plugins/nvim-lspconfig.lua
 
 -- /------------------------------
-  -- https://github.com/neovim/nvim-lspconfig
+-- https://github.com/neovim/nvim-lspconfig
 -- \------------------------------
 
 return {
@@ -13,11 +13,11 @@ return {
       servers = {
         clangd = {
 
-          -- Menjalankan clangd dengan fitur indexing otomatis di background, supaya navigasi 
+          -- Menjalankan clangd dengan fitur indexing otomatis di background, supaya navigasi
           -- (go to definition, find references) jadi lebih cepat dan akurat di seluruh project.
           -- cmd = { "clangd", "--background-index" },
           cmd = {
-            "clangd", 
+            "clangd",
             "--clang-tidy",
             "--enable-config", -- baca file .clang-tidy
             "--header-insertion=never",
@@ -28,12 +28,6 @@ return {
       },
     },
   },
-
-
-
-
-
-
 
   -- add pyright to lspconfig
   {
