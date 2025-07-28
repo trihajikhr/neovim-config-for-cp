@@ -2,7 +2,7 @@ return {
     {
   "folke/tokyonight.nvim",
   opts = {
-    transparent = true,
+    transparent = false,
     -- kalau perlu override highlight:
     -- on_highlights = function(hl, c)
     --   hl.Normal = { bg = "none" }

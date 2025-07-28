@@ -9,7 +9,7 @@ return {
 
     vim.notify.setup({
       stages = "fade_in_slide_out", -- Animasi: muncul memudar, lalu geser keluar
-      timeout = 3000,               -- Notifikasi hilang setelah 3 detik (3000 ms)
+      timeout = 100,               -- Notifikasi hilang setelah 3 detik (3000 ms)
       max_height = function() return math.floor(vim.opt.lines:get() * 0.75) end, -- Maksimal 75% tinggi layar
       max_width = function() return math.floor(vim.opt.columns:get() * 0.75) end, -- Maksimal 75% lebar layar
 
