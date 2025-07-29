@@ -40,6 +40,9 @@ return {
       vim.cmd.colorscheme("minimal")
     end,
   },
+
+
+  -- pengatur transparansi!
   {
     "xiyaowong/transparent.nvim",
     enabled = pilih_transparansi, -- PENGATUR TRANSPARANSI 2

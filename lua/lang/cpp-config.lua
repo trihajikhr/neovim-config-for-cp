@@ -39,7 +39,7 @@ vim.api.nvim_create_autocmd("FileType", {
             return
           end
 
-          vim.notify("🚀 Program berhasil dijalankan (tanpa compile ulang).", vim.log.levels.INFO)
+          vim.notify("🚀 Program dijalankan!", vim.log.levels.INFO)
 
           -- Refresh output.txt kalau sedang dibuka
           for _, buf in ipairs(vim.api.nvim_list_bufs()) do
