@@ -26,7 +26,7 @@ return {
       -- Warna latar belakang
       -- Untuk transparan, penting agar 'transparent.nvim' mengenali grup highlight NotifyBackground
       -- Jika Anda ingin background warna tertentu dari nvim-notify, atur di sini:
-      -- background_colour = "#000000", -- Contoh: hitam solid, ganti sesuai selera
+      background_colour = "#000000", -- Contoh: hitam solid, ganti sesuai selera
       -- Jika Anda ingin transparan penuh via transparent.nvim, pastikan 'NotifyBackground' ada di extra_groups
 
       -- Kustomisasi ikon (membutuhkan Nerd Fonts!)
@@ -43,16 +43,6 @@ return {
 
       -- Filter notifikasi
       -- filter = vim.log.levels.INFO, -- Hanya tampilkan INFO ke atas (WARN, ERROR)
-    })
-
-    -- Opsional: Contoh penggunaan untuk melihat bagaimana notifikasi baru terlihat
-    vim.api.nvim_create_autocmd("VimEnter", {
-      group = vim.api.nvim_create_augroup("MyNotifyTest", { clear = true }),
-      callback = function()
-        vim.notify("Nvim-Notify berhasil dimuat dan siap!", vim.log.levels.INFO, { title = "Setup Sukses!" })
-        -- vim.notify("Ini adalah peringatan!", vim.log.levels.WARN)
-        -- vim.notify("Ini adalah pesan error yang penting.", vim.log.levels.ERROR)
-      end,
     })
   end,
 }

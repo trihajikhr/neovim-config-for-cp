@@ -9,6 +9,11 @@ return {
   { "navarasu/onedark.nvim" }, -- One Dark
   { "rose-pine/neovim", name = "rose-pine" }, -- Rose Pine
   { "sainnhe/everforest" }, -- Everforest
+  { "nyoom-engineering/oxocarbon.nvim" }, -- Oxocarbon, modern dan kontras
+  { "Yazeed1s/minimal.nvim" }, -- Minimal, bersih dan ringan
+  { "fenetikm/falcon" }, -- Falcon, gelap pekat, low distraction
+  { "sainnhe/sonokai" }, -- Sonokai, turunan gruvbox dengan sentuhan Jepang
+  { "projekt0n/github-nvim-theme" }, -- Tema GitHub (dark & light)
 
   vim.keymap.set("n", "<leader>m", function()
     local notify = require("notify")
@@ -32,6 +37,17 @@ return {
       "onedark",
       "rose-pine",
       "everforest",
+      "oxocarbon",
+      "minimal",
+      "falcon",
+      "sonokai",
+      "github_dark",
+      "github_dark_dimmed",
+      "github_dark_colorblind",
+      "github_dark_high_contrast",
+      "github_light",
+      "github_light_colorblind",
+      "github_light_high_contrast",
     }
 
     local i = 1

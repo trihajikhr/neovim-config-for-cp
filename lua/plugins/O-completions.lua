@@ -15,7 +15,6 @@ return {
   },
 
   config = function()
-    vim.notify("✅ nvim-cmp berhasil terpasang", vim.log.levels.INFO)
     local cmp = require("cmp")
     local luasnip = require("luasnip")
 

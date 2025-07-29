@@ -7,26 +7,38 @@
 -- Cara mengatur transparans manual
   -- pilih_transparansi = false -> solid
   -- pilih_transparansi = true -> transparent
+
+
+  -- pilih salah satu dari plugins colorscheme yang ada!
+  
 local pilih_transparansi = true
 
 return {
+  -- {
+  --   "folke/tokyonight.nvim",
+  --   lazy = false,
+  --   priority = 1000,
+  --   opts = {
+  --     style = "night",
+  --     transparent = pilih_transparansi, -- PENGATUR TRANSPARANSI 1
+  --     -- kalau perlu override highlight:
+  --     on_highlights = function(hl, c)
+  --       if pilih_transparansi then
+  --         hl.Normal = { bg = "none" }
+  --         hl.NormalFloat = { bg = "none" }
+  --         hl.FloatBorder = { bg = "none" }
+  --         hl.Pmenu = { bg = "none" }
+  --       end
+  --     end
+  --   },
+  -- },
   {
-    "folke/tokyonight.nvim",
+    "Yazeed1s/minimal.nvim",
     lazy = false,
     priority = 1000,
-    opts = {
-      style = "night",
-      transparent = pilih_transparansi, -- PENGATUR TRANSPARANSI 1
-      -- kalau perlu override highlight:
-      on_highlights = function(hl, c)
-        if pilih_transparansi then
-          hl.Normal = { bg = "none" }
-          hl.NormalFloat = { bg = "none" }
-          hl.FloatBorder = { bg = "none" }
-          hl.Pmenu = { bg = "none" }
-        end
-      end
-    },
+    config = function()
+      vim.cmd.colorscheme("minimal")
+    end,
   },
   {
     "xiyaowong/transparent.nvim",
