@@ -33,7 +33,7 @@ return {
       icons = {
         ERROR = " ", -- Ikon error (misalnya lingkaran X)
         WARN = " ", -- Ikon peringatan (segitiga seru)
-        INFO = " ", -- Ikon info (lingkaran i)
+        INFO = " ", -- Ikon info (lingkaran i)
         DEBUG = " ", -- Ikon debug (serangga)
         TRACE = "󰟒 ", -- Ikon trace
       },

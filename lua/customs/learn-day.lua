@@ -1,5 +1,5 @@
 local uv = vim.loop
-local state_file = vim.fn.stdpath("config") .. "/lua/user/learn-day.json"
+local state_file = vim.fn.stdpath("config") .. "/lua/customs/learn-day.json"
 
 local function load_state()
   local fd = uv.fs_open(state_file, "r", 438)
@@ -48,7 +48,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
       st.count = st.count + 1
       save_state(st)
       vim.schedule(function()
-        vim.notify(("Hari ke-%d belajar C++"):format(st.count), vim.log.levels.INFO)
+        vim.notify(("Hari ke-%d belajar C++"):format(st.count), vim.log.levels.INFO, { title = "Current Streak!" })
       end)
     end
 
@@ -57,7 +57,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
       local sisa = days_between(today, date_str)
       if sisa >= 0 then
         vim.schedule(function()
-          vim.notify(("%s tinggal %d hari lagi! 📣"):format(key, sisa), vim.log.levels.WARN)
+          vim.notify(("%s tinggal %d hari lagi! 📣"):format(key, sisa), vim.log.levels.WARN, {title = "Agenda Anda!"})
         end)
       end
     end

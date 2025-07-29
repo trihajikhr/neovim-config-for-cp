@@ -61,7 +61,7 @@ return {
     vim.keymap.set("n", "<CR>", function()
       vim.cmd("colorscheme " .. schemes[i])
       notify_id = notify("Colorscheme: " .. schemes[i], "info", {
-        timeout = 1000,
+        timeout = 3000, -- dikasih waktu 3 detik untuk lihat tema sebentar
         title = "Colorscheme Preview",
         replace = notify_id, -- timpa notifikasi sebelumnya
       })
