@@ -13,3 +13,7 @@ vim.opt.smartindent = true -- auto indentasi berdasarkan konteks
 -- 2 konfigurasi untuk membuat auto complete box (nvim-cmp) transparan
 vim.opt.pumblend = 0
 vim.opt.winblend = 0
+
+-- terminal nvim akan selalu membuka terminal yang sama dengan terminal default sistem.
+-- untuk bisa mengaturnya, gunakan ini. Terminal sekarang akan menggunakan powershell 
+-- vim.o.shell = "powershell"
