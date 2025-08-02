@@ -1,4 +1,4 @@
--- lua/cpp.lua
+-- lua/lang/cpp.lua
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "cpp",
