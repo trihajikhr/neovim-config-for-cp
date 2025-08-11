@@ -45,11 +45,11 @@ return {
     "cppmain",
     fmt(
       [[
-int main() {{
-    {}
-    return 0;
-}}
-  ]],
+        auto main() -> int {{
+            {}
+            return 0;
+        }}
+      ]],
       { i(1, "// Write your code here") }
     )
   ),
@@ -62,10 +62,10 @@ int main() {{
     "cppfor",
     fmt(
       [[
-for (int {} = {}; {} {}; {}) {{
-    {}
-}}
-  ]],
+        for (int {} = {}; {} {}; {}) {{
+            {}
+        }}
+      ]],
       {
         i(1, "i"),
         i(2, "0"),
@@ -81,10 +81,10 @@ for (int {} = {}; {} {}; {}) {{
     "cppwhile",
     fmt(
       [[
-while ({}) {{
-    {}
-}}
-  ]],
+        while ({}) {{
+            {}
+        }}
+      ]],
       { i(1, "condition"), i(2, "// Write your code here") }
     )
   ),
@@ -93,10 +93,10 @@ while ({}) {{
     "cppif",
     fmt(
       [[
-if ({}) {{
-    {}
-}}
-  ]],
+        if ({}) {{
+            {}
+        }}
+      ]],
       { i(1, "condition"), i(2, "// Write your code here") }
     )
   ),
@@ -105,10 +105,10 @@ if ({}) {{
     "cppelse",
     fmt(
       [[
-else {{
-    {}
-}}
-  ]],
+        else {{
+            {}
+        }}
+      ]],
       { i(1, "// Write your code here") }
     )
   ),
@@ -117,10 +117,10 @@ else {{
     "cppelseif",
     fmt(
       [[
-else if ({}) {{
-    {}
-}}
-  ]],
+        else if ({}) {{
+            {}
+        }}
+      ]],
       { i(1, "condition"), i(2, "// Write your code here") }
     )
   ),
@@ -129,14 +129,14 @@ else if ({}) {{
     "cppswitch",
     fmt(
       [[
-switch ({}) {{
-    case {}:
-        {};
-        break;
-    default:
-        {};
-}}
-  ]],
+        switch ({}) {{
+            case {}:
+                {};
+                break;
+            default:
+                {};
+        }}
+      ]],
       {
         i(1, "variable"),
         i(2, "value"),
@@ -150,10 +150,10 @@ switch ({}) {{
     "cppvfunc",
     fmt(
       [[
-{} {}({}) {{
-    {}
-}}
-  ]],
+        {} {}({}) {{
+            {}
+        }}
+      ]],
       { i(1, "void"), i(2, "functionName"), i(3, "parameters"), i(4, "// Write your code here") }
     )
   ),
@@ -162,11 +162,11 @@ switch ({}) {{
     "cpprfunc",
     fmt(
       [[
-{} {}({}) {{
-    {}
-    return {};
-}}
-  ]],
+        {} {}({}) {{
+            {}
+            return {};
+        }}
+      ]],
       { i(1, "// return type"), i(2, "functionName"), i(3, "parameters"), i(4, "// Write your code here"), i(5) }
     )
   ),
@@ -175,21 +175,21 @@ switch ({}) {{
     "cppnvector",
     fmt(
       [[
-#include <iostream>
-#include <vector>
-using namespace std;
+        #include <iostream>
+        #include <vector>
+        using namespace std;
 
-int main() {{
-    int n;
-    cin >> n;
-    vector<int> arr(n);
-    for (int &x : arr) cin >> x;
-    {}
-    for (int &x : arr) cout << x << " ";
-    cout << "\n";
-    return 0;
-}}
-  ]],
+        int main() {{
+            int n;
+            cin >> n;
+            vector<int> arr(n);
+            for (int &x : arr) cin >> x;
+            {}
+            for (int &x : arr) cout << x << " ";
+            cout << "\n";
+            return 0;
+        }}
+      ]],
       { i(1, "// function") }
     )
   ),
@@ -204,9 +204,9 @@ int main() {{
     "cppfastio",
     t({
       "inline void fastio(){",
-      "   ios_base::sync_with_stdio(0);",
-      "   cin.tie(0);",
-      "   cout.tie(0);",
+      "   ios_base::sync_with_stdio(false);",
+      "   cin.tie(nullptr);",
+      "   cout.tie(nullptr);",
       "}",
     })
   ),
@@ -223,35 +223,37 @@ int main() {{
     "cppclass",
     fmt(
       [[
-class {} {{
-   public:
-       {}
-}};
-  ]],
+        class {} {{
+          public:
+              {}
+        }};
+      ]],
       { i(1, "//name"), i(2, "//code") }
     )
   ),
 
-  s("debugvar", fmt([[cout << "\nVar debug: " << {} << endl;]], { i(1, "variable") })),
+  s("debugvar", fmt([[cout << "\nVar debug: " << {} << '\n';]], { i(1, "variable") })),
 
   s(
     "debugarr",
-    t({
-      'cout << "\\nArr debug: ";',
-      'for(const auto & x : array) cout << x << " ";',
-      "cout << endl;",
-    })
+    fmt([[
+      cout << "\nArr debug: ";
+      for (const auto& x : {}) {{
+          cout << x << " ";
+      }}
+      cout << '\n';
+    ]], { i(1, "array") })
   ),
 
   s("passtest", t([[cout << "CHECKPOINT REACHED!\n";]])),
 
   s("cpprofil", {
     t({ "/*" }), -- baris awal komentar
-    t({ "", "Author  : trihajikhr" }), -- baris author
+    t({ "", "Author  : Riveris" }), -- baris author
     t({ "", "Date    : " }),
     f(datetime), -- baris date
-    t({ "", "File    : " }),
-    f(filename), -- baris file
+    t({ "", "Problem : " }),
+    i(1, "Platform - JudulSoal"),
     t({ "", "*/" }), -- akhir komentar
   }),
 }

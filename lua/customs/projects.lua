@@ -6,6 +6,7 @@ M.paths = {
   { name = "Competitive Programming", path = "D:/Github/Competitive-programming" },
   { name = "Codeforces Contest", path = "D:/Github/Competitive-programming/CodeForce-Contest" },
   { name = "Nvim Config", path = "C:/Users/ASUS/AppData/Local/nvim" },
+  { name = "TLX-TOKI", path = "D:/Github/Competitive-programming/TLX-TOKI"},
 }
 
 -- Fungsi untuk memilih dan membuka project pakai Telescope

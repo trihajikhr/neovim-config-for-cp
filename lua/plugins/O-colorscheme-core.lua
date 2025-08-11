@@ -11,7 +11,7 @@
 
   -- pilih salah satu dari plugins colorscheme yang ada!
   
-local pilih_transparansi = true
+local pilih_transparansi = false
 
 return {
   -- {
@@ -32,15 +32,29 @@ return {
   --     end
   --   },
   -- },
-  {
-    "Yazeed1s/minimal.nvim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.cmd.colorscheme("minimal")
-    end,
-  },
 
+
+
+  -- {
+  --   "Yazeed1s/minimal.nvim",
+  --   lazy = false,
+  --   priority = 1000,
+  --   config = function()
+  --     vim.cmd.colorscheme("minimal")
+  --   end,
+  -- },
+
+
+
+  {
+  "morhetz/gruvbox",
+  lazy = false, -- biar langsung load
+  priority = 1000, -- pastiin ke-load sebelum plugin lain
+  config = function()
+    vim.o.background = "dark" -- atau "light"
+    vim.cmd.colorscheme("gruvbox")
+  end,
+},
 
   -- pengatur transparansi!
   {
