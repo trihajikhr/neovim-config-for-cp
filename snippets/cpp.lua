@@ -41,22 +41,6 @@ local filename = function()
 end
 
 return {
-  s(
-    "cppmain",
-    fmt(
-      [[
-        auto main() -> int {{
-            {}
-            return 0;
-        }}
-      ]],
-      { i(1, "// Write your code here") }
-    )
-  ),
-
-  s("cppout", fmt([[cout << {} << endl;]], { i(1) })),
-
-  s("cppin", fmt([[cin >> {};]], { i(1) })),
 
   s(
     "cppfor",
@@ -147,58 +131,54 @@ return {
   ),
 
   s(
-    "cppvfunc",
+    "cppclass",
     fmt(
       [[
-        {} {}({}) {{
-            {}
-        }}
+        class {} {{
+          public:
+              {}
+        }};
       ]],
-      { i(1, "void"), i(2, "functionName"), i(3, "parameters"), i(4, "// Write your code here") }
+      { i(1, "name"), i(2, "code") }
     )
   ),
 
+
+
+-- 2 |>>> MAIN & SUPPORT >>>
   s(
-    "cpprfunc",
+    "cppmain",
     fmt(
       [[
-        {} {}({}) {{
+        auto main() -> int {{
             {}
-            return {};
-        }}
-      ]],
-      { i(1, "// return type"), i(2, "functionName"), i(3, "parameters"), i(4, "// Write your code here"), i(5) }
-    )
-  ),
-
-  s(
-    "cppnvector",
-    fmt(
-      [[
-        #include <iostream>
-        #include <vector>
-        using namespace std;
-
-        int main() {{
-            int n;
-            cin >> n;
-            vector<int> arr(n);
-            for (int &x : arr) cin >> x;
-            {}
-            for (int &x : arr) cout << x << " ";
-            cout << "\n";
             return 0;
         }}
       ]],
-      { i(1, "// function") }
+      { i(1, "// Write your code here") }
     )
   ),
 
-  s("cpplib", fmt([[#include<{}>]], { i(1, "//library") })),
+  s(
+    "cppsolve",
+    fmt([[
+  void solve() {{
+      {}
+  }}
 
-  s("cppcall", t("#include<bits/stdc++.h>")),
-
-  s("cppusing", t("using namespace std;")),
+  auto main() -> int {{
+      ios_base::sync_with_stdio(false);
+      cin.tie(nullptr);
+      cout.tie(nullptr);
+      int t;
+      cin >> t;
+      while(t--) {{
+          solve();
+      }}
+      return 0;
+  }}
+  ]], { i(1, "// your code") })
+  ),
 
   s(
     "cppfastio",
@@ -211,25 +191,232 @@ return {
     })
   ),
 
+  s("cpplib", fmt([[#include<{}>]], { i(1, "//library") })),
+
+  s("cppcall", t("#include<bits/stdc++.h>")),
+
+  s("cppusing", t("using namespace std;")),
+
+  s("cppout", fmt([[cout << {} << '\n';]], { i(1) })),
+
+  s("cppin", fmt([[cin >> {};]], { i(1) })),
+
   s(
-    "smallvec",
+    "cppvfunc",
+    fmt(
+      [[
+        void {}({}) {{
+            {}
+        }}
+      ]],
+      { i(1, "functionName"), i(2, "parameters"), i(3, "// Write your code here") }
+    )
+  ),
+
+  s(
+    "cpprfunc",
+    fmt(
+      [[
+        auto {}({}) -> {} {{
+            {}
+            return {};
+        }}
+      ]],
+      { i(1, "functionName"), i(2, "parameters"), i(3, "return type") , i(4, "// Write your code here"), i(5, "val") }
+    )
+  ),
+  -- <<< MAIN & SUPPORT <<<| 2 
+
+
+
+  -- 3 |>>> TEMPLATE ALL & HEADER >>> 
+  s(
+    "cppsimple",
+    fmt([[
+      #include <iostream>
+      using namespace std;
+
+      inline void fastio(){{
+        ios_base::sync_with_stdio(false);
+        cin.tie(nullptr);
+        cout.tie(nullptr);
+      }}
+      
+      void solve(){{
+        {}
+      }}
+      
+      auto main() -> int {{
+        fastio();
+        int t;
+        cin >> t;
+        while(t--){{
+          solve();
+        }}
+        return 0;
+      }}
+    ]], { i(1, "// your solution!")})
+  ),
+
+  s(
+    "headerone",
+      t({
+        "#include <iostream>",
+        "using namespace std;",
+      })
+  ),
+
+  s(
+    "headertwo",
+      t({
+        "#include <iostream>",
+        "#include <vector>",
+        "#include <climits>",
+        "#include <algorithm>",
+        "#include <ranges>",
+        "#include <unordered_map>",
+        "#include <map>",
+        "#include <cmath>",
+        "#include <numeric>",
+        "#include <string>",
+        "#include <sstream>",
+        "#include <cctype>",
+        "#include <iomanip>",
+        "#include <set>",
+        "using namespace std;",
+      })
+  ),
+
+  s(
+    "headerthree",
     t({
-      "int n; cin >> n;",
-      "vector<int> arr(n);",
+      "#include <iostream>",
+      "#include <vector>",
+      "#include <array>",
+      "#include <deque>",
+      "#include <queue>",
+      "#include <stack>",
+      "#include <set>",
+      "#include <map>",
+      "#include <unordered_map>",
+      "#include <unordered_set>",
+      "#include <algorithm>",
+      "#include <ranges>",
+      "#include <numeric>",
+      "#include <string>",
+      "#include <sstream>",
+      "#include <iomanip>",
+      "#include <cctype>",
+      "#include <cmath>",
+      "#include <complex>",
+      "#include <tuple>",
+      "#include <optional>",
+      "#include <variant>",
+      "#include <bitset>",
+      "#include <chrono>",
+      "#include <random>",
+      "#include <limits>",
+      "#include <functional>",
+      "#include <cassert>",
+      "#include <climits>",
+      "#include <cfloat>",
+      "using namespace std;",
+      "",
+    })
+  ),
+  -- <<< TEMPLATE ALL & HEADER <<<| 3
+
+
+
+  -- 4 |>>> MACRO >>>
+  s(
+    "macro",
+    t({
+      "#define fixed(x) fixed << setprecision(x)",
+      "#define all(x) (x).begin(), (x).end()",
+      "#define rall(x) (x).rbegin(), (x).rend()",
+      "#define pb push_back",
+      "#define sz(x) int(x.size())",
+      "#define read(a) for (auto &x : a) cin >> x",
+      "#define fi first",
+      "#define se second",
+      "using ll = long long;",
+      "using ull = unsigned long long;",
+      "using ld = long double;",
+      "using VVI = vector<vector<int>>;",
+      "using VI = vector<int>;",
+      "using VB = vector<bool>;",
+      "const int INF = 1e9;",
+      "const int NINF = -1e9;",
+      "const double EPS = 1e-9;",
+      "const ll LINF = 1e18;",
+      "const ll NLINF = -1e18;",
+      "const ld LEPS = 1e-18;",
+      "",
     })
   ),
 
   s(
-    "cppclass",
-    fmt(
-      [[
-        class {} {{
-          public:
-              {}
-        }};
-      ]],
-      { i(1, "//name"), i(2, "//code") }
-    )
+    "macrominmax",
+    fmt([[
+      auto chmin(auto &a, const auto &b) -> bool {{
+          if (b < a) {{ a = b; return true; }}
+          return false;
+      }}
+
+      auto chmax(auto &a, const auto &b) -> bool {{
+          if (b > a) {{ a = b; return true; }}
+          return false;
+      }}
+    ]], {})
+  ),
+  -- <<< MACRO <<<| 4
+
+
+
+  -- 5 |>>> DEBUGER & TESTER >>>
+  s(
+    "printc",
+    t({
+      "template <typename Container>",
+      "void print(const Container &c, const string &sep = \" \", const string &end = \"\\n\") {",
+      "    bool first = true;",
+      "    for (auto &x : c) {",
+      "        if (!first) cout << sep;",
+      "        cout << x;",
+      "        first = false;",
+      "    }",
+      "    cout << end;",
+      "}",
+    })
+  ),
+
+  s(
+    "print2d",
+    t({
+      "template <typename Container2D>",
+      "void print2D(const Container2D &grid, const string &sep = \" \", const string &endRow = \"\\n\") {",
+      "    for (auto &row : grid) {",
+      "        print(row, sep, endRow);",
+      "    }",
+      "}",
+    })
+  ),
+
+  s(
+    "printp",
+    t({
+      "template <typename PairContainer>",
+      "void printPairVec(const PairContainer &c, const string &sep = \" \", const string &end = \"\\n\") {",
+      "    bool first = true;",
+      "    for (auto &p : c) {",
+      "        if (!first) cout << sep;",
+      "        cout << \"(\" << p.first << \", \" << p.second << \")\";",
+      "        first = false;",
+      "    }",
+      "    cout << end;",
+      "}",
+    })
   ),
 
   s("debugvar", fmt([[cout << "\nVar debug: " << {} << '\n';]], { i(1, "variable") })),
@@ -245,8 +432,16 @@ return {
     ]], { i(1, "array") })
   ),
 
-  s("passtest", t([[cout << "CHECKPOINT REACHED!\n";]])),
+  s("passtest", {
+      t('cout << "CHECKPOINT REACHED -> '),
+      i(1, "SIGN!"), -- tampilan default = SIGN!
+      t('\\n";')
+  }),
+  -- <<< DEBUGGER & TESTER <<<| 5
 
+
+
+  -- 6 |>>> PROFIL & BRANDING >>>
   s("cpprofil", {
     t({ "/*" }), -- baris awal komentar
     t({ "", "Author  : Riveris" }), -- baris author
@@ -256,4 +451,5 @@ return {
     i(1, "Platform - JudulSoal"),
     t({ "", "*/" }), -- akhir komentar
   }),
+  -- <<< PROFIL & BRANDING <<<| 6
 }
