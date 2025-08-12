@@ -443,13 +443,13 @@ return {
 
   -- 6 |>>> PROFIL & BRANDING >>>
   s("cpprofil", {
-    t({ "/*" }), -- baris awal komentar
-    t({ "", "Author  : Riveris" }), -- baris author
+    t({ "/*" }),
+    t({ "", "Author  : Riveris" }),
     t({ "", "Date    : " }),
-    f(datetime), -- baris date
+    f(datetime), 
     t({ "", "Problem : " }),
-    i(1, "Platform - JudulSoal"),
-    t({ "", "*/" }), -- akhir komentar
+    i(1, "Platform"), t(" - "), i(2, "Kode"), t(" | "), i(3, "Judul-Soal"),
+    t({ "", "*/" }),
   }),
   -- <<< PROFIL & BRANDING <<<| 6
 }
