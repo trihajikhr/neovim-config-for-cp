@@ -225,6 +225,18 @@ return {
       { i(1, "functionName"), i(2, "parameters"), i(3, "return type") , i(4, "// Write your code here"), i(5, "val") }
     )
   ),
+
+  s(
+    "cppstruct",
+    fmt(
+      [[
+        struct {}{{
+          {}
+        }};
+      ]],
+      {i(1, "struct name"), i(2, "// code here")}
+    )
+  ),
   -- <<< MAIN & SUPPORT <<<| 2 
 
 
@@ -336,7 +348,7 @@ return {
       "#define all(x) (x).begin(), (x).end()",
       "#define rall(x) (x).rbegin(), (x).rend()",
       "#define pb push_back",
-      "#define sz(x) int(x.size())",
+      "#define sz(x) int((x).size())",
       "#define read(a) for (auto &x : a) cin >> x",
       "#define fi first",
       "#define se second",
@@ -346,12 +358,12 @@ return {
       "using VVI = vector<vector<int>>;",
       "using VI = vector<int>;",
       "using VB = vector<bool>;",
-      "const int INF = 1e9;",
-      "const int NINF = -1e9;",
-      "const double EPS = 1e-9;",
-      "const ll LINF = 1e18;",
-      "const ll NLINF = -1e18;",
-      "const ld LEPS = 1e-18;",
+      "constexpr int INF = 1e9;",
+      "constexpr int NINF = -1e9;",
+      "constexpr double EPS = 1e-9;",
+      "constexpr ll LINF = 1e18;",
+      "constexpr ll NLINF = -1e18;",
+      "constexpr ld LEPS = 1e-18;",
       "",
     })
   ),
@@ -448,7 +460,7 @@ return {
     t({ "", "Date    : " }),
     f(datetime), 
     t({ "", "Problem : " }),
-    i(1, "Platform"), t(" - "), i(2, "Kode"), t(" | "), i(3, "Judul-Soal"),
+    i(1, "Platform"), t(" | "), i(2, "Kode"), t(" - "), i(3, "Judul-Soal"),
     t({ "", "*/" }),
   }),
   -- <<< PROFIL & BRANDING <<<| 6
