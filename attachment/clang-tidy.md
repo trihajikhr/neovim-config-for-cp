@@ -75,6 +75,14 @@ CheckOptions:
     value: '1'
   - key: readability-identifier-length.MinimumParameterNameLength
     value: '1'
+  - key: readability-identifier-length.MinimumExceptionNameLength
+    value: '3'
+  - key: readability-identifier-length.IgnoredExceptionVariableNames
+    value: '^[e]$'
+  - key: readability-identifier-length.MinimumLoopCounterNameLength
+    value: '3'
+  - key: readability-identifier-length.IgnoredLoopCounterNames
+    value: '^[ijknmtxyz_]$'
 
   # Mengatur agar gaya penulisan nama fungsi, variable, parameter, dll menggunakan gaya <value>
   - key: readability-identifier-naming.FunctionCase

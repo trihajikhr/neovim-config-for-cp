@@ -162,18 +162,21 @@ return {
   s(
     "cppsolve",
     fmt([[
-  void solve() {{
-      {}
-  }}
+  class Solution {{
+    public:
+    static void solve() {{
+        {}
+    }}
+  }};
 
   auto main() -> int {{
       ios_base::sync_with_stdio(false);
       cin.tie(nullptr);
       cout.tie(nullptr);
-      int t;
+      int t = 0;
       cin >> t;
-      while(t--) {{
-          solve();
+      while((t--) != 0) {{
+          Solution::solve();
       }}
       return 0;
   }}
@@ -247,23 +250,21 @@ return {
     fmt([[
       #include <iostream>
       using namespace std;
-
-      inline void fastio(){{
-        ios_base::sync_with_stdio(false);
-        cin.tie(nullptr);
-        cout.tie(nullptr);
-      }}
       
-      void solve(){{
-        {}
-      }}
+      class Solution {{
+      public:
+        static void solve(){{
+          {}
+        }}
+      }};
       
       auto main() -> int {{
-        fastio();
-        int t;
+        ios_base::sync_with_stdio(false);
+        cin.tie(nullptr);
+        int t = 0;
         cin >> t;
-        while(t--){{
-          solve();
+        while((t--) != 0){{
+          Solution::solve();
         }}
         return 0;
       }}
@@ -352,18 +353,18 @@ return {
       "#define read(a) for (auto &x : a) cin >> x",
       "#define fi first",
       "#define se second",
-      "using ll = long long;",
-      "using ull = unsigned long long;",
-      "using ld = long double;",
+      "using LL = long long;",
+      "using ULL = unsigned long long;",
+      "using LD = long double;",
       "using VVI = vector<vector<int>>;",
       "using VI = vector<int>;",
       "using VB = vector<bool>;",
       "constexpr int INF = 1e9;",
       "constexpr int NINF = -1e9;",
       "constexpr double EPS = 1e-9;",
-      "constexpr ll LINF = 1e18;",
-      "constexpr ll NLINF = -1e18;",
-      "constexpr ld LEPS = 1e-18;",
+      "constexpr LL LINF = 1e18;",
+      "constexpr LL NLINF = -1e18;",
+      "constexpr LD LEPS = 1e-18;",
       "",
     })
   ),
