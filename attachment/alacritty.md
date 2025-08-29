@@ -1,5 +1,6 @@
 [window]
-title = "Alacritty"
+# title = "Alacritty"
+title = "Riveris"
 dynamic_title = false
 decorations = "full"
 opacity = 0.70
