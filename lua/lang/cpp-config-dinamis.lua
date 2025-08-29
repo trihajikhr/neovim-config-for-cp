@@ -43,7 +43,20 @@ vim.api.nvim_create_autocmd("FileType", {
 
       -- Perintah: pindah direktori, lalu kompilasi di terminal
       local cmd_str = string.format('cd /D "%s" && %s', file_dir, final_compile_cmd)
-      vim.cmd(string.format('belowright split | terminal cmd.exe /C "%s"', cmd_str))
+      vim.fn.jobstart(final_compile_cmd, {
+        cwd = file_dir,
+        stdout_buffered = true,
+        stderr_buffered = true,
+        on_exit = function(_, code)
+          if code == 0 then
+            vim.notify("✅ Compile Success!", vim.log.levels.INFO, { title = "C++ Compiler" })
+          else
+            vim.notify("❌ Compile Failed! Opening terminal...", vim.log.levels.ERROR, { title = "C++ Compiler" })
+            -- Kalau gagal, buka terminal di bawah biar bisa lihat pesan error detail
+            vim.cmd(string.format('belowright split | terminal cmd.exe /C "%s"', cmd_str))
+          end
+        end,
+      })
     end, { buffer = true, noremap = true, silent = true, desc = "Compile C++ Only" })
 
     -- F3: Compile + Run (output ditampilkan di terminal baru)
