@@ -12,8 +12,3 @@ vim.keymap.del("n", "s")
 vim.keymap.del("n", "S")
 vim.keymap.del("x", "S")
 vim.keymap.del("o", "S")
-
-
--- menambahkan keymaps loncat ke pendefinisian fungsi
--- Misal pakai <leader>j untuk "jump"
-vim.keymap.set('n', '<leader>j', vim.lsp.buf.definition, { desc = "Go to definition" })

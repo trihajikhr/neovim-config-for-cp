@@ -14,11 +14,7 @@ vim.opt.smartindent = true -- auto indentasi berdasarkan konteks
 vim.opt.pumblend = 0
 vim.opt.winblend = 0
 
--- terminal nvim akan selalu membuka terminal yang sama dengan terminal default sistem.
--- untuk bisa mengaturnya, gunakan ini. Terminal sekarang akan menggunakan powershell 
--- vim.o.shell = "powershell"
-
--- supaya neovim menggunakan terminal terbaru dan terbaik untuk terminal buffer, yaitu pwsh 
+-- konfigurasi supaya neovim menggunakan terminal terbaru dan terbaik untuk terminal buffer, yaitu pwsh 
 -- powershell crossplatform versi 7, dan terbaru. Link: https://github.com/PowerShell/PowerShell
 -- Bisa juga diinstall via microsoft store, dan cari "powershell" / "powershell 7" / "powershell core"
 -- pastikan instalasi berjalan dengan mengetikan "pwsh" pada terminal, dan muncul versinya.
