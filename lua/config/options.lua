@@ -22,3 +22,9 @@ vim.opt.shell = "pwsh"
 vim.opt.shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command"
 vim.opt.shellquote = ""
 vim.opt.shellxquote = ""
+
+vim.opt.guicursor = {
+  "n-v-c:block-blinkwait175-blinkon175-blinkoff150",
+  "i:ver25-blinkwait175-blinkon175-blinkoff150",
+  "r-cr:hor20-blinkwait175-blinkon175-blinkoff150",
+}
