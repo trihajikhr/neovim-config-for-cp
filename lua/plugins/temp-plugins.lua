@@ -17,7 +17,6 @@ return {
   },
 
   -- plugins untuk mempecantik terminal didalam neovim
-  { "akinsho/toggleterm.nvim", version = "*", config = true },
   { "nvim-tree/nvim-web-devicons", lazy = true },
 
   {

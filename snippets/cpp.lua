@@ -162,21 +162,17 @@ return {
   s(
     "cppsolve",
     fmt([[
-  class Solution {{
-    public:
-    static void solve() {{
+    void solve() {{ //NOLINT
         {}
     }}
-  }};
 
   auto main() -> int {{
       ios_base::sync_with_stdio(false);
       cin.tie(nullptr);
-      cout.tie(nullptr);
       int t = 0;
       cin >> t;
       while((t--) != 0) {{
-          Solution::solve();
+          solve();
       }}
       return 0;
   }}
@@ -455,13 +451,13 @@ return {
 
 
   -- 6 |>>> PROFIL & BRANDING >>>
-  s("cpprofil", {
+  s("cphandle", {
     t({ "/*" }),
     t({ "", "Author  : Riveris" }),
     t({ "", "Date    : " }),
-    f(datetime), 
+    f(datetime),
     t({ "", "Problem : " }),
-    i(1, "Platform"), t(" | "), i(2, "Kode"), t(" - "), i(3, "Judul-Soal"),
+    i(1, "Platform"), t(" | "), i(2, "Kode"),
     t({ "", "*/" }),
   }),
   -- <<< PROFIL & BRANDING <<<| 6
